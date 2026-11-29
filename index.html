@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Hatano Rocha | Portfólio Acadêmico DSM</title>
     <meta name="description" content="Portfólio de Gabriel Hatano Rocha, estudante de Desenvolvimento de Software Multiplataforma na FATEC São José dos Campos. Projetos em Python, dados públicos, web e Linux.">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1622">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Gabriel Hatano Rocha | Portfólio Acadêmico DSM">
     <meta property="og:description" content="Projetos em Python, dados públicos, web e Linux. Estudante de DSM na FATEC São José dos Campos.">
     <meta property="og:url" content="https://gabe435.github.io/portfolio/">
     <meta property="og:image" content="https://gabe435.github.io/portfolio/fotos/inova-home.webp">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121A2E'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EGH%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232DD4BF'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%230B1622' text-anchor='middle'%3EGH%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.replace("sem-js", "js");</script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
 
     <header class="topo">
         <div class="topo-interno">
@@ -39,7 +43,7 @@
         <!-- Apresentação -->
         <section id="apresentacao" class="hero">
             <div class="hero-texto">
-                <h1>Gabriel Hatano Rocha</h1>
+                <h1><span class="linha-h1"><span>Gabriel</span></span> <span class="linha-h1"><span>Hatano Rocha</span></span></h1>
                 <p class="hero-lead">
                     Estudante de Desenvolvimento de Software Multiplataforma na FATEC São José dos Campos.
                     Programo em Python, transformo dados públicos em painéis que dá para entender
@@ -81,7 +85,7 @@
                     </div>
                     <div class="ficha-larga ficha-destaque">
                         <dt>Procurando</dt>
-                        <dd>Primeiro estágio em desenvolvimento de software</dd>
+                        <dd><span class="pulso" aria-hidden="true"></span>Primeiro estágio em desenvolvimento de software</dd>
                     </div>
                 </dl>
             </figure>
@@ -135,7 +139,7 @@
                 </dl>
 
                 <figure class="captura">
-                    <img src="fotos/inova-home.webp" width="1600" height="538" loading="lazy" alt="Página inicial da plataforma Crédito Inclusivo, com o título Plataforma de Análise de Risco e Crédito Inclusivo e as fontes de dados BCB, Ministério da Fazenda e IBGE">
+                    <div class="moldura"><img src="fotos/inova-home.webp" width="1600" height="538" loading="lazy" alt="Página inicial da plataforma Crédito Inclusivo, com o título Plataforma de Análise de Risco e Crédito Inclusivo e as fontes de dados BCB, Ministério da Fazenda e IBGE"></div>
                     <figcaption>Página inicial, com as fontes de dados usadas em cada análise.</figcaption>
                 </figure>
 
@@ -156,7 +160,7 @@
                 </div>
 
                 <figure class="captura">
-                    <img src="fotos/inova-score.webp" width="1600" height="927" loading="lazy" alt="Tela do Score de Vulnerabilidade com gráfico de barras por grande região e ranking dos dez estados com maior índice de possível inadimplência">
+                    <div class="moldura"><img src="fotos/inova-score.webp" width="1600" height="927" loading="lazy" alt="Tela do Score de Vulnerabilidade com gráfico de barras por grande região e ranking dos dez estados com maior índice de possível inadimplência"></div>
                     <figcaption>Score de vulnerabilidade por região e ranking de inadimplência por estado, gerados com Pandas e Matplotlib.</figcaption>
                 </figure>
 
@@ -212,7 +216,7 @@
 
                 <article class="projeto">
                     <figure class="captura">
-                        <img src="fotos/assistente-chibi.webp" width="1400" height="280" loading="lazy" alt="Seis ilustrações da mascote do Assistente Chibi com expressões diferentes: parada, feliz, brava, surpresa, envergonhada e comemorando">
+                        <div class="moldura"><img src="fotos/assistente-chibi.webp" width="1400" height="280" loading="lazy" alt="Seis ilustrações da mascote do Assistente Chibi com expressões diferentes: parada, feliz, brava, surpresa, envergonhada e comemorando"></div>
                         <figcaption>Expressões da mascote, que mudam conforme a resposta.</figcaption>
                     </figure>
                     <div class="projeto-texto">
@@ -232,7 +236,7 @@
 
                 <article class="projeto">
                     <figure class="captura">
-                        <img src="fotos/hyprland-desktop.webp" width="1400" height="875" loading="lazy" alt="Área de trabalho do Fedora com Hyprland e tema Catppuccin Mocha, com o fastfetch aberto à esquerda e o monitor btop à direita">
+                        <div class="moldura"><img src="fotos/hyprland-desktop.webp" width="1400" height="875" loading="lazy" alt="Área de trabalho do Fedora com Hyprland e tema Catppuccin Mocha, com o fastfetch aberto à esquerda e o monitor btop à direita"></div>
                         <figcaption>Área de trabalho com fastfetch e btop.</figcaption>
                     </figure>
                     <div class="projeto-texto">
@@ -251,7 +255,7 @@
 
                 <article class="projeto">
                     <figure class="captura">
-                        <img src="fotos/pace-run.webp" width="1400" height="875" loading="lazy" alt="Página inicial do site Pace Run Academy, com o título Corrida com foco, disciplina e rotina">
+                        <div class="moldura"><img src="fotos/pace-run.webp" width="1400" height="875" loading="lazy" alt="Página inicial do site Pace Run Academy, com o título Corrida com foco, disciplina e rotina"></div>
                         <figcaption>Página inicial do site da assessoria.</figcaption>
                     </figure>
                     <div class="projeto-texto">
@@ -343,7 +347,7 @@
                         <li>
                             <div class="registro-cab">
                                 <strong>Curso AWS AI Generative</strong>
-                                <span>AWS</span>
+                                <span>AWS, em andamento</span>
                             </div>
                         </li>
                     </ul>

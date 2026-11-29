@@ -4,16 +4,19 @@
    Um único destaque (a ficha no topo); o resto é sóbrio.
    ========================================================= */
 
-/* ---------- Tokens ---------- */
+/* ---------- Tokens (paleta Oceano) ---------- */
 :root {
-    --papel: #f4f6f9;
-    --superficie: #ffffff;
-    --tinta: #121a2e;
-    --tinta-suave: #4b5670;
-    --linha: #d6dce6;
-    --linha-forte: #121a2e;
-    --acento: #2350d8;
-    --acento-fundo: #e8eefd;
+    color-scheme: dark;
+    --papel: #0b1622;
+    --superficie: #0f1e2e;
+    --tinta: #e6f1f7;
+    --tinta-suave: #93a9ba;
+    --linha: #1c3245;
+    --linha-forte: #3d5a73;
+    --acento: #2dd4bf;
+    --acento-forte: #5eead4;
+    --acento-fundo: #0f2f35;
+    --sobre-acento: #0b1622;
 
     --fonte: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -28,19 +31,7 @@
     --largura: 72rem;
     --margem: clamp(1rem, 4vw, 2.5rem);
     --altura-topo: 4rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --papel: #0d1220;
-        --superficie: #141b2d;
-        --tinta: #e7ebf3;
-        --tinta-suave: #9aa5bd;
-        --linha: #263048;
-        --linha-forte: #8a96b0;
-        --acento: #8aa6ff;
-        --acento-fundo: #1b2647;
-    }
+    --curva: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- Base ---------- */
@@ -268,29 +259,28 @@ main {
     font-size: var(--t-1);
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.15s, color 0.15s;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--curva);
+}
+
+.botao:active {
+    transform: translateY(1px);
 }
 
 .botao:hover {
-    background-color: var(--tinta);
-    color: var(--papel);
+    border-color: var(--acento);
+    color: var(--acento);
 }
 
 .botao-cheio {
     background-color: var(--acento);
     border-color: var(--acento);
-    color: #fff;
+    color: var(--sobre-acento);
 }
 
 .botao-cheio:hover {
-    background-color: var(--tinta);
-    border-color: var(--tinta);
-}
-
-@media (prefers-color-scheme: dark) {
-    .botao-cheio {
-        color: #0d1220;
-    }
+    background-color: var(--acento-forte);
+    border-color: var(--acento-forte);
+    color: var(--sobre-acento);
 }
 
 /* ---------- Apresentação + ficha técnica ---------- */
@@ -780,5 +770,261 @@ main {
 
     * {
         transition: none !important;
+    }
+}
+
+/* =========================================================
+   Movimento
+   ========================================================= */
+
+body {
+    overflow-x: clip;
+}
+
+::selection {
+    background-color: var(--acento);
+    color: var(--sobre-acento);
+}
+
+/* Barra de progresso de leitura */
+.progresso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 150;
+    background: linear-gradient(90deg, var(--acento), var(--acento-forte));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+.topo {
+    transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+.topo.rolou {
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* Menu: indicador da seção atual */
+.topo nav a {
+    position: relative;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.topo nav a::after {
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background-color: var(--acento);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--curva);
+}
+
+.topo nav a[aria-current] {
+    color: var(--tinta);
+}
+
+.topo nav a[aria-current]::after {
+    transform: scaleX(1);
+}
+
+/* Fundo do topo: grade técnica com brilho que se move devagar */
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--altura-topo) * -1);
+    bottom: 0;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero::before {
+    background-image:
+        linear-gradient(var(--linha) 1px, transparent 1px),
+        linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse 70% 75% at 70% 40%, #000 20%, transparent 75%);
+}
+
+.hero::after {
+    background:
+        radial-gradient(38rem 26rem at 72% 38%, rgba(45, 212, 191, 0.16), transparent 70%),
+        radial-gradient(30rem 22rem at 20% 80%, rgba(56, 130, 246, 0.10), transparent 70%);
+    animation: brilho 18s ease-in-out infinite alternate;
+}
+
+@keyframes brilho {
+    from { transform: translate3d(-3%, -2%, 0) scale(1); }
+    to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
+}
+
+/* Ponto de disponibilidade */
+.pulso {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--acento);
+    vertical-align: 0.1em;
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6);
+    animation: pulso 2.2s ease-out infinite;
+}
+
+@keyframes pulso {
+    0%   { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55); }
+    70%  { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+}
+
+/* Entrada do topo em sequência */
+.linha-h1 {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    vertical-align: top;
+}
+
+.linha-h1 > span {
+    display: inline-block;
+    animation: subir 0.9s var(--curva) both;
+}
+
+.linha-h1:nth-child(2) > span {
+    animation-delay: 0.12s;
+}
+
+@keyframes subir {
+    from { transform: translateY(105%); }
+    to   { transform: translateY(0); }
+}
+
+.hero-lead,
+.hero-apoio,
+.hero .acoes {
+    animation: aparecer 0.8s var(--curva) both;
+}
+
+.hero-lead { animation-delay: 0.35s; }
+.hero-apoio { animation-delay: 0.45s; }
+.hero .acoes { animation-delay: 0.55s; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.ficha {
+    animation: montar 1s var(--curva) 0.2s both;
+}
+
+@keyframes montar {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+.ficha img {
+    animation: focar 1.2s var(--curva) 0.3s both;
+}
+
+@keyframes focar {
+    from { filter: blur(10px) saturate(0.85); transform: scale(1.06); }
+    to   { filter: blur(0) saturate(0.85); transform: scale(1); }
+}
+
+.ficha dl > div {
+    animation: aparecer 0.6s var(--curva) both;
+}
+
+.ficha dl > div:nth-child(1) { animation-delay: 0.65s; }
+.ficha dl > div:nth-child(2) { animation-delay: 0.72s; }
+.ficha dl > div:nth-child(3) { animation-delay: 0.79s; }
+.ficha dl > div:nth-child(4) { animation-delay: 0.86s; }
+.ficha dl > div:nth-child(5) { animation-delay: 0.93s; }
+.ficha dl > div:nth-child(6) { animation-delay: 1s; }
+
+/* Revelação ao rolar (só com JavaScript ligado) */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s var(--curva), transform 0.7s var(--curva);
+}
+
+.js .revelar.visivel {
+    opacity: 1;
+    transform: none;
+}
+
+/* Capturas: leve zoom ao passar o mouse */
+.moldura {
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background-color: var(--superficie);
+    transition: border-color 0.3s;
+}
+
+.moldura img {
+    border: 0 !important;
+    border-radius: 0 !important;
+    transition: transform 0.6s var(--curva);
+}
+
+.captura:hover .moldura {
+    border-color: var(--linha-forte);
+}
+
+.captura:hover .moldura img {
+    transform: scale(1.03);
+}
+
+/* Linha do tempo e registros com destaque em verde-água */
+.linha-tempo li:first-child::before {
+    box-shadow: 0 0 0 4px var(--acento-fundo);
+}
+
+.registros li {
+    transition: background-color 0.25s;
+}
+
+.contato-links a {
+    transition: padding-left 0.3s var(--curva), border-color 0.3s;
+}
+
+.contato-links a:hover {
+    padding-left: 0.5rem;
+    border-bottom-color: var(--acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .revelar {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .topo nav li:first-child a::after {
+        left: 0;
     }
 }
