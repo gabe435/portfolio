@@ -11,29 +11,31 @@
 
 ## Estrutura do Repositório
 
-O projeto foi construído utilizando tecnologias nativas da Web, priorizando desempenho, responsividade e organização semântica:
+Site estático feito à mão, sem framework, priorizando desempenho, acessibilidade e responsividade:
 
-* `index.html`: Arquivo principal contendo a estruturação semântica de todas as seções obrigatórias (Apresentação, Projetos API, Projetos Acadêmicos e Profissionais, Informações Curriculares e Contato).
-* `style.css`: Folha de estilos personalizada utilizando CSS Grid e Flexbox para garantir a adaptação fluida em diferentes resoluções de tela (mobile e desktop).
-* `fotos/`: Diretório reservado para recursos estáticos e mídias do portfólio.
+* `index.html`: página única com todas as seções obrigatórias (Apresentação, Projeto API, Projetos Profissionais e Pessoais, Informações Curriculares com cursos e eventos, e Contato).
+* `style.css`: estilos com variáveis CSS, Grid e Flexbox, modo escuro automático (`prefers-color-scheme`) e respeito a `prefers-reduced-motion`.
+* `cursos.html`: redireciona o endereço antigo para a seção de cursos da página principal.
+* `fotos/`: capturas de tela dos projetos e foto, em WebP.
+* `certificados/`: certificados em PDF.
 
 ---
 
 ## Seções Principais
 
-1. **Apresentação Pessoal:** Resumo profissional, objetivos acadêmicos, áreas de interesse e links diretos para perfis de contato.
-2. **Projetos API (Aprendizagem por Projetos Integrados):** Exposição detalhada do projeto desenvolvido semestralmente em equipe com parceiros do mercado.
-   * **Projeto Atual (1º Semestre):** *Crédito Inclusivo* (Equipe InovaCredito), voltado ao processamento e visualização de dados públicos de crédito e inadimplência do Banco Central e IBGE.
-3. **Projetos Profissionais e Pessoais:** Exibição de trabalhos práticos como a aplicação web *Pace Run Academy*, rotinas de automação em Bash/Linux e a experiência em operações de e-commerce e marketplaces (*GHR Commerce*).
-4. **Informações Curriculares:** Histórico de formação acadêmica, stack tecnológica organizada (hard skills), competências interpessoais (soft skills) e cursos complementares.
-5. **Contato:** Canais de comunicação direta e links para repositórios no GitHub e perfil no LinkedIn.
+1. **Apresentação:** nome, formação atual, objetivo (estágio) e uma ficha com curso, instituição, semestre, cidade e idiomas.
+2. **Projeto API:** *Crédito Inclusivo* (equipe InovaCrédito), plataforma que cruza dados públicos do Banco Central e do IBGE, com problema, solução, capturas de tela, contribuições pessoais e hard/soft skills.
+3. **Projetos Profissionais e Pessoais:** gestão de e-commerce em marketplaces, *Assistente Chibi* (assistente de voz para Linux), configuração do Fedora com Hyprland e o site *Pace Run Academy*.
+4. **Informações Curriculares:** formação, experiência, conhecimentos técnicos, idiomas, certificações, cursos e eventos.
+5. **Contato:** e-mail, LinkedIn e GitHub.
 
 ---
 
 ## Tecnologias Utilizadas
 
 * **HTML5:** Estruturação semântica de elementos.
-* **CSS3:** Estilização avançada com uso de Variáveis CSS, Flexbox e CSS Grid.
+* **CSS3:** Variáveis CSS, Flexbox, CSS Grid e modo escuro automático.
+* **Schibsted Grotesk** (Google Fonts) como tipografia.
 * **Git e GitHub:** Controle de versão e hospedagem contínua via GitHub Pages.
 
 ---
